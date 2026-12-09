@@ -33,6 +33,7 @@ import de.gematik.demis.service.base.fhir.outcome.FhirOperationOutcomeProperties
 import de.gematik.demis.service.base.fhir.outcome.FhirOperationOutcomeService;
 import de.gematik.demis.service.base.fhir.response.FhirResponseConverter;
 import de.gematik.demis.service.base.fhir.response.FhirResponseConverterProperties;
+import de.gematik.demis.service.base.fhir.validation.ProfileTypeValidationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -48,7 +49,8 @@ import org.springframework.context.annotation.Import;
 @Import({
   FhirResponseConverter.class,
   FhirOperationOutcomeService.class,
-  ExtensionCleanupService.class
+  ExtensionCleanupService.class,
+  ProfileTypeValidationService.class
 })
 @EnableConfigurationProperties({
   FhirOperationOutcomeProperties.class,
