@@ -36,6 +36,7 @@ import de.gematik.demis.service.base.fhir.outcome.FhirOperationOutcomeProperties
 import de.gematik.demis.service.base.fhir.outcome.FhirOperationOutcomeService;
 import de.gematik.demis.service.base.fhir.response.FhirResponseConverter;
 import de.gematik.demis.service.base.fhir.response.FhirResponseConverterProperties;
+import de.gematik.demis.service.base.fhir.validation.ProfileTypeValidationService;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
@@ -76,7 +77,10 @@ class FhirSupportAutoConfigurationTest {
   @Nested
   @SpringBootTest(
       classes = {FhirSupportAutoConfigurationTest.TestApp.class},
-      properties = "base.fhir.enabled=true")
+      properties = {
+        "base.fhir.enabled=true",
+        "base.fhir.validation.profile=https://demis.rki.de/fhir/igs/StructureDefinition/NotificationBundleSequence"
+      })
   class FeatureEnabled {
     @Autowired ApplicationContext applicationContext;
 
@@ -93,6 +97,8 @@ class FhirSupportAutoConfigurationTest {
       assertThatCode(() -> applicationContext.getBean(FhirOperationOutcomeProperties.class))
           .doesNotThrowAnyException();
       assertThatCode(() -> applicationContext.getBean(ExtensionCleanupService.class))
+          .doesNotThrowAnyException();
+      assertThatCode(() -> applicationContext.getBean(ProfileTypeValidationService.class))
           .doesNotThrowAnyException();
     }
   }

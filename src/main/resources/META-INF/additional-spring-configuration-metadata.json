@@ -49,6 +49,10 @@
       "name": "base.observation.aspect.enabled",
       "type": "java.lang.Boolean",
       "defaultValue": true
+    },
+    {
+     "name": "base.fhir.validation.profile",
+     "type": "java.lang.String"
     }
   ],
   "hints": [],

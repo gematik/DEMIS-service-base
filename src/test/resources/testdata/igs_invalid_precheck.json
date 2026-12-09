@@ -1,0 +1,544 @@
+{
+  "resourceType": "Bundle",
+  "meta": {
+    "lastUpdated": "2024-07-12T14:25:34.454+02:00",
+    "profile": [
+      "https://demis.rki.de/fhir/StructureDefinition/NotificationBundleDisease"
+    ]
+  },
+  "identifier": {
+    "system": "https://demis.rki.de/fhir/NamingSystem/NotificationBundleId",
+    "value": "6ea67868-d943-464b-8395-7086cc09ce3c"
+  },
+  "type": "document",
+  "timestamp": "2024-07-12T14:25:34.492+02:00",
+  "entry": [
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Composition/9e29fd9b-1ebe-4ff4-ad4b-4a2c3c348fb4",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "9e29fd9b-1ebe-4ff4-ad4b-4a2c3c348fb4",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/NotificationSequence"
+          ]
+        },
+        "identifier": {
+          "system": "https://demis.rki.de/fhir/NamingSystem/NotificationId",
+          "value": "d1c9252a-9809-4f17-bc59-16d6b2abaaae"
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "version": "2.79",
+              "code": "34782-3",
+              "display": "Infectious disease Note"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "version": "2.79",
+                "code": "11502-2",
+                "display": "Laboratory report"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/bb2997b1-c346-4cd7-9074-c7c1845614fa"
+        },
+        "date": "2024-07-12T14:25:34+02:00",
+        "author": [
+          {
+            "reference": "PractitionerRole/2d6bdb88-b8f6-4fb4-9f8e-f851b2e88e36"
+          }
+        ],
+        "title": "Sequenzmeldung",
+        "relatesTo": [
+          {
+            "code": "appends",
+            "targetReference": {
+              "type": "Composition",
+              "identifier": {
+                "system": "https://demis.rki.de/fhir/NamingSystem/NotificationId",
+                "value": "f8585efb-1872-4a4f-b88d-8c889e93487b"
+              }
+            }
+          }
+        ],
+        "section": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "version": "2.79",
+                  "code": "11502-2",
+                  "display": "Laboratory report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "DiagnosticReport/efa17b70-1790-45ea-8d79-51a160fb6a05"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Patient/bb2997b1-c346-4cd7-9074-c7c1845614fa",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "bb2997b1-c346-4cd7-9074-c7c1845614fa",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/StructureDefinition/NotifiedPersonAnonymous"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/PractitionerRole/2d6bdb88-b8f6-4fb4-9f8e-f851b2e88e36",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "2d6bdb88-b8f6-4fb4-9f8e-f851b2e88e36",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/StructureDefinition/NotifierRole"
+          ]
+        },
+        "organization": {
+          "reference": "Organization/e6a96265-4e8b-4caa-b209-ee534ca8c7a2"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Organization/e6a96265-4e8b-4caa-b209-ee534ca8c7a2",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "e6a96265-4e8b-4caa-b209-ee534ca8c7a2",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/StructureDefinition/NotifierFacility"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://demis.rki.de/fhir/NamingSystem/DemisParticipantId",
+            "value": "10285"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "https://demis.rki.de/fhir/CodeSystem/organizationType",
+                "code": "refLab",
+                "display": "Einrichtung der Spezialdiagnostik"
+              }
+            ]
+          }
+        ],
+        "name": "Nationales Referenzzentrum für Influenza, FG17, RKI",
+        "telecom": [
+          {
+            "system": "email",
+            "value": "NRZ-Influenza@rki.de",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "Seestr. 10"
+            ],
+            "city": "Berlin",
+            "postalCode": "13353",
+            "country": "DE"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/PractitionerRole/81de9f86-0325-4d66-a8eb-b5351a79869f",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "81de9f86-0325-4d66-a8eb-b5351a79869f",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/StructureDefinition/SubmittingRole"
+          ]
+        },
+        "organization": {
+          "reference": "Organization/bd8aa491-ec2f-45e0-b799-3ab67e99cd4c"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Organization/bd8aa491-ec2f-45e0-b799-3ab67e99cd4c",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "bd8aa491-ec2f-45e0-b799-3ab67e99cd4c",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/StructureDefinition/SubmittingFacility"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://demis.rki.de/fhir/NamingSystem/DemisParticipantId",
+            "value": "987654321"
+          }
+        ],
+        "name": "Primärlabor",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "03098765410",
+            "use": "work"
+          },
+          {
+            "system": "fax",
+            "value": "03098765411",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "value": "ifsg@primaerlabor-gibt-es-nicht.de",
+            "use": "work"
+          },
+          {
+            "system": "url",
+            "value": "http://primaerlabor-gibt-es-nicht.de",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "Dingsweg 321"
+            ],
+            "city": "Berlin",
+            "postalCode": "13055",
+            "country": "DE"
+          }
+        ],
+        "contact": [
+          {
+            "name": {
+              "use": "official",
+              "family": "Kontakt",
+              "given": [
+                "Caroline"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/DiagnosticReport/efa17b70-1790-45ea-8d79-51a160fb6a05",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "efa17b70-1790-45ea-8d79-51a160fb6a05",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/LaboratoryReportSequence"
+          ]
+        },
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "https://demis.rki.de/fhir/CodeSystem/notificationCategory",
+              "code": "cvdp",
+              "display": "Severe-Acute-Respiratory-Syndrome-Coronavirus-2 (SARS-CoV-2)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/bb2997b1-c346-4cd7-9074-c7c1845614fa"
+        },
+        "issued": "2024-07-12T14:25:34.580+02:00",
+        "result": [
+          {
+            "reference": "Observation/e5053065-b9ca-439d-9a9c-a5dbc272a5f1"
+          }
+        ],
+        "conclusion": "NACHWEIS eines meldepflichtigen Erregers",
+        "conclusionCode": [
+          {
+            "coding": [
+              {
+                "system": "https://demis.rki.de/fhir/CodeSystem/conclusionCode",
+                "code": "pathogenDetected",
+                "display": "Meldepflichtiger Erreger nachgewiesen"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Device/ef347b22-def6-419a-825c-bcd95f88cdb2",
+      "resource": {
+        "resourceType": "Device",
+        "id": "ef347b22-def6-419a-825c-bcd95f88cdb2",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/SequencingDevice"
+          ]
+        },
+        "deviceName": [
+          {
+            "name": "GridION",
+            "type": "model-name"
+          }
+        ],
+        "type": {
+          "coding": [
+            {
+              "system": "https://demis.rki.de/fhir/igs/CodeSystem/sequencingPlatform",
+              "code": "oxford_nanopore",
+              "display": "Oxford Nanopore platform type. nanopore-based electronic single molecule analysis."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Specimen/758b7c5d-5935-4830-a15a-2440f7c29ef2",
+      "resource": {
+        "resourceType": "Specimen",
+        "id": "758b7c5d-5935-4830-a15a-2440f7c29ef2",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/SpecimenSequence"
+          ]
+        },
+        "status": "available",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "version": "http://snomed.info/sct/11000274103/version/20241115",
+              "code": "258604001",
+              "display": "Upper respiratory specimen (specimen)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/bb2997b1-c346-4cd7-9074-c7c1845614fa"
+        },
+        "receivedTime": "2022-12-29T15:40:00+01:00",
+        "collection": {
+          "collector": {
+            "reference": "PractitionerRole/81de9f86-0325-4d66-a8eb-b5351a79869f"
+          },
+          "collectedDateTime": "2022-12-29T09:50:00+01:00"
+        },
+        "processing": [
+          {
+            "description": "ARTICv4",
+            "procedure": {
+              "coding": [
+                {
+                  "system": "https://demis.rki.de/fhir/igs/CodeSystem/sequencingStrategy",
+                  "code": "amplicon"
+                }
+              ]
+            },
+            "additive": [
+              {
+                "reference": "Substance/959089d6-238d-4008-ac58-30b95bb10ad4"
+              }
+            ],
+            "timeDateTime": "2023-01-13T10:40:00+01:00"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Substance/959089d6-238d-4008-ac58-30b95bb10ad4",
+      "resource": {
+        "resourceType": "Substance",
+        "id": "959089d6-238d-4008-ac58-30b95bb10ad4",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/AdapterSubstance"
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "https://demis.rki.de/fhir/igs/CodeSystem/sequencingSubstances",
+              "code": "adapter",
+              "display": "Adapter Sequence"
+            }
+          ]
+        },
+        "description": "TAGCGAGT"
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/Observation/e5053065-b9ca-439d-9a9c-a5dbc272a5f1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e5053065-b9ca-439d-9a9c-a5dbc272a5f1",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/PathogenDetectionSequence"
+          ]
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "version": "2.79",
+              "code": "96741-4",
+              "display": "SARS-CoV-2 (COVID-19) variant Sequencing Nom (Specimen)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/bb2997b1-c346-4cd7-9074-c7c1845614fa"
+        },
+        "valueCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "version": "http://snomed.info/sct/11000274103/version/20241115",
+              "code": "96741-4",
+              "display": "Severe acute respiratory syndrome coronavirus 2 (organism)"
+            }
+          ]
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "POS"
+              }
+            ]
+          }
+        ],
+        "method": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "version": "http://snomed.info/sct/11000274103/version/20241115",
+              "code": "1156878000",
+              "display": "Nukleinsäureamplifikation"
+            }
+          ]
+        },
+        "specimen": {
+          "reference": "Specimen/758b7c5d-5935-4830-a15a-2440f7c29ef2"
+        },
+        "device": {
+          "reference": "Device/ef347b22-def6-419a-825c-bcd95f88cdb2"
+        },
+        "derivedFrom": [
+          {
+            "reference": "MolecularSequence/e69cd59f-a4e6-4086-a389-325c00ee6eac"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://demis.rki.de/fhir/igs/MolecularSequence/e69cd59f-a4e6-4086-a389-325c00ee6eac",
+      "resource": {
+        "resourceType": "MolecularSequence",
+        "id": "e69cd59f-a4e6-4086-a389-325c00ee6eac",
+        "meta": {
+          "profile": [
+            "https://demis.rki.de/fhir/igs/StructureDefinition/Sequence"
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://demis.rki.de/fhir/igs/StructureDefinition/SequenceAuthor",
+            "valueString": "Ralf Dürrwald, Stephan Fuchs, Stefan Kroeger, Marianne Wedde, Oliver Drechsel, Aleksandar Radonic, Rene Kmiecinski, Thorsten Wolff"
+          },
+          {
+            "url": "https://demis.rki.de/fhir/igs/StructureDefinition/SequencingReason",
+            "valueCoding": {
+              "system": "http://snomed.info/sct",
+              "version": "http://snomed.info/sct/11000274103/version/20241115",
+              "code": "255226008",
+              "display": "Random (qualifier value)"
+            }
+          },
+          {
+            "url": "https://demis.rki.de/fhir/igs/StructureDefinition/SequenceDocumentReference",
+            "valueReference": {
+              "reference": "https://demis.rki.de/surveillance/notification-sequence/fhir/DocumentReference/ecd3f1f0-b6b6-46e0-b721-2d9869ab8195",
+              "type": "DocumentReference"
+            }
+          }
+        ],
+        "identifier": [
+          {
+            "value": "A384"
+          }
+        ],
+        "type": "dna",
+        "coordinateSystem": 0,
+        "specimen": {
+          "reference": "Specimen/758b7c5d-5935-4830-a15a-2440f7c29ef2"
+        },
+        "device": {
+          "reference": "Device/ef347b22-def6-419a-825c-bcd95f88cdb2"
+        },
+        "performer": {
+          "reference": "Organization/e6a96265-4e8b-4caa-b209-ee534ca8c7a2"
+        },
+        "repository": [
+          {
+            "extension": [
+              {
+                "url": "https://demis.rki.de/fhir/igs/StructureDefinition/SequenceUploadDate",
+                "valueDateTime": "2023-02-10"
+              },
+              {
+                "url": "https://demis.rki.de/fhir/igs/StructureDefinition/SequenceUploadSubmitter",
+                "valueString": "O Drechsel"
+              },
+              {
+                "url": "https://demis.rki.de/fhir/igs/StructureDefinition/SequenceUploadStatus",
+                "valueCoding": {
+                  "system": "http://snomed.info/sct",
+                  "version": "http://snomed.info/sct/11000274103/version/20241115",
+                  "code": "385645004"
+                }
+              }
+            ],
+            "type": "other",
+            "name": "gisaid",
+            "datasetId": "EPI_ISL_16883504"
+          }
+        ]
+      }
+    }
+  ]
+}
