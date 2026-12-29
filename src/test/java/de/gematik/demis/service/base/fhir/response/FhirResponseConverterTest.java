@@ -115,6 +115,10 @@ class FhirResponseConverterTest {
     "application/json, application/xml+fhir, application/xml+fhir",
     "application/json, application/fhir+xml, application/fhir+xml",
     "application/json, text/xml, text/xml",
+    // multiple media types -> first one wins (q is ignored), quality value is removed
+    "application/json, 'application/fhir+json;q=1.0, application/json+fhir;q=0.9', application/fhir+json",
+    "application/json, 'application/fhir+xml;q=0.9, application/xml+fhir;q=1.0', application/fhir+xml",
+    "application/json, application/fhir+xml;q=0.9, application/fhir+xml",
     // wildcard accept, permute content type
     "application/json, */*, application/json",
     "application/json;charset=UTF-8, */*, application/json",
