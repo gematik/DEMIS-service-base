@@ -105,8 +105,20 @@ public class FhirResponseConverter {
 
   private MediaType determineOutputMediaTypeLegacy(final WebRequest webRequest) {
     return Optional.ofNullable(getMediaTypeFromHeader(webRequest))
-        .map(MediaType::parseMediaType)
+        .flatMap(FhirResponseConverter::parseFirstMediaType)
         .orElse(MediaType.APPLICATION_JSON);
+  }
+
+  /**
+   * The accept header may contain a list of media types. The first one is used.
+   *
+   * <p>Note: This is not RFC 9110 compliant, because quality values are ignored. This is intended
+   * to keep the legacy behavior unchanged.
+   */
+  private static Optional<MediaType> parseFirstMediaType(final String headerValue) {
+    return MediaType.parseMediaTypes(headerValue).stream()
+        .findFirst()
+        .map(MediaType::removeQualityValue);
   }
 
   /**
